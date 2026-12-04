@@ -48,6 +48,7 @@ CARDIAC_DESIGN_LABS/
 │
 ├── ecg_system.db               # SQLite database with audit and model registry
 └── README.md
+
 ⚙️ Key Technical Modules
 1. Model Training & Generalization (Part A)
 Architecture: 1D Convolutional Neural Network (1D CNN) optimized for time-series ECG signal classification.
