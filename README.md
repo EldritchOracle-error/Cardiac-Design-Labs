@@ -7,24 +7,14 @@ An end-to-end, production-grade ECG arrhythmia classification and active-learnin
 
 ## 🏗️ System Architecture & Workflow
 
-[ Raw ECG Signals (MIT-BIH) ]
-│
-▼
-[ Preprocessing & Windowing (360 Hz, 300-samples) ]
-│
-├─────────────────────────┐
-▼                         ▼
-[ Part A: 1D CNN Training ]   [ Part B: Inference & SQLite Persistence ]
-(DS1 Train / DS2 Test)        (Batch processing, WAL DB, Audit Trails)
-│                         │
-└───────────┬─────────────┘
-▼
-[ Part C: Agentic Active Learning Loop ]
-(Clinician Reclassification -> Fine-Tuning -> v1.1.0 Registry)
-│
-▼
-[ Part D: FastAPI Clinical Workstation ]
-(Interactive REST Endpoints & Swagger UI)
+```mermaid
+flowchart TD
+    A["Raw ECG Signals (MIT-BIH)"] --> B["Preprocessing & Windowing<br/>(360 Hz, 300-samples)"]
+    B --> C["Part A: 1D CNN Training<br/>(DS1 Train / DS2 Test)"]
+    B --> D["Part B: Inference & SQLite Persistence<br/>(Batch Processing, WAL DB, Audit Trails)"]
+    C --> E["Part C: Agentic Active Learning Loop<br/>(Clinician Reclassification → Fine-Tuning → v1.1.0 Registry)"]
+    D --> E
+    E --> F["Part D: FastAPI Clinical Workstation<br/>(Interactive REST Endpoints & Swagger UI)"]
 
 
 ---
