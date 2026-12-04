@@ -14,7 +14,8 @@ flowchart TD
     B --> D["Part B: Inference & SQLite Persistence<br/>(Batch Processing, WAL DB, Audit Trails)"]
     C --> E["Part C: Agentic Active Learning Loop<br/>(Clinician Reclassification → Fine-Tuning → v1.1.0 Registry)"]
     D --> E
-    E --> F["Part D: FastAPI Clinical Workstation<br/>(Interactive REST Endpoints & Swagger UI)"]'''
+    E --> F["Part D: FastAPI Clinical Workstation<br/>(Interactive REST Endpoints & Swagger UI)"]
+'''
 
 ## 📂 Project Structure
 
